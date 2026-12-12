@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="icon logo"><i class="fa-solid fa-address-book"></i></span>
+      <div><h1>Contact<span>Hub</span></h1><p>Smart Contact Manager</p></div>
+    </div>
+    <nav>
+      <button class="primary" id="addBtn"><i class="fa-solid fa-plus"></i> Add Contact</button>
+      <button class="ghost" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+      <button class="ghost" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+      <span class="icon avatar"><i class="fa-solid fa-user"></i></span>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>All Contacts</h2>
+      <p class="muted">Manage and organize your <span id="count">0</span> contacts</p>
+      <label class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="search" type="search" placeholder="Search by name, phone, or email...">
+      </label>
+      <div id="list"></div>
+    </section>
+
+    <aside>
+      <div class="panel fav">
+        <div class="panel-head">
+          <span class="icon"><i class="fa-solid fa-star"></i></span>
+          <div><h3>Favorites</h3><p>Quick access to starred contacts</p></div>
+        </div>
+        <ul id="favList"></ul>
+      </div>
+      <div class="panel emg">
+        <div class="panel-head">
+          <span class="icon"><i class="fa-solid fa-heart-pulse"></i></span>
+          <div><h3>Emergency</h3><p>Important contacts for urgent calls</p></div>
+        </div>
+        <ul id="emgList"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h3 id="formTitle">Add Contact</h3>
+      <input name="name" placeholder="Full name" required>
+      <input name="phone" type="tel" placeholder="Phone number" required pattern="[0-9+\- ]{7,20}">
+      <input name="email" type="email" placeholder="Email (optional)">
+      <label><input name="fav" type="checkbox"> Favorite</label>
+      <label><input name="emg" type="checkbox"> Emergency</label>
+      <div class="actions">
+        <button type="button" class="ghost" id="cancel">Cancel</button>
+        <button class="primary">Save contact</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>
